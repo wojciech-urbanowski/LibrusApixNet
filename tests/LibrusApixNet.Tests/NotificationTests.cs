@@ -59,10 +59,10 @@ public sealed class NotificationTests
     {
         using var client = MockHttp.Create(request => request.Uri.AbsolutePath == "/wiadomosci/1/5"
             ? MockHttp.Response(Fixtures.Received) : throw new InvalidOperationException("Unexpected endpoint"));
-        var withNew = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Wiadomości", "/wiadomosci3", 1));
+        var withNew = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Wiadomości", "/wiadomosci3", 1), TestContext.Current.CancellationToken);
         Assert.Single(withNew.Data.Messages);
         // Like /wiadomosci, a zero counter still seeds the state from the list.
-        var zero = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Wiadomości", "/wiadomosci3", 0));
+        var zero = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Wiadomości", "/wiadomosci3", 0), TestContext.Current.CancellationToken);
         Assert.Equal(new[] { "42", "41" }, zero.Seen.Messages);
     }
 
@@ -116,14 +116,14 @@ public sealed class NotificationTests
     {
         var handler = Handler();
         using var client = new Client(new Token("a:b"), Options, handler);
-        var initial = await Notifications.GetInitialNotificationDataAsync(client);
+        var initial = await Notifications.GetInitialNotificationDataAsync(client, TestContext.Current.CancellationToken);
         Assert.Equal(3, initial.Data.Grades.Count); Assert.Equal(2, initial.Data.Attendance.Count);
         Assert.Single(initial.Data.Messages); Assert.Single(initial.Data.Schedule);
         Assert.Empty(initial.Data.Announcements); Assert.Empty(initial.Data.Homework);
         Assert.Single(initial.Seen.Announcements); Assert.Equal("77", Assert.Single(initial.Seen.Homework));
         var homeworkRequest = Assert.Single(handler.Requests, r => r.Uri.AbsolutePath == "/moje_zadania");
         Assert.Contains("dataOd=2026-10-02&dataDo=2026-10-09", homeworkRequest.Body);
-        var update = await Notifications.GetNewNotificationDataAsync(client, initial.Seen);
+        var update = await Notifications.GetNewNotificationDataAsync(client, initial.Seen, TestContext.Current.CancellationToken);
         Assert.Empty(update.Data.Grades); Assert.Empty(update.Data.Attendance); Assert.Empty(update.Data.Messages);
         Assert.Empty(update.Data.Announcements); Assert.Empty(update.Data.Schedule); Assert.Empty(update.Data.Homework);
     }
@@ -132,7 +132,7 @@ public sealed class NotificationTests
     public async Task EmptyAnnouncementBaselineDoesNotIndexEmptyList()
     {
         using var client = MockHttp.Create(_ => MockHttp.Response(Fixtures.EmptyAnnouncements));
-        var result = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Ogłoszenia", "/ogloszenia", 0));
+        var result = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Ogłoszenia", "/ogloszenia", 0), TestContext.Current.CancellationToken);
         Assert.Empty(result.Data.Announcements); Assert.Empty(result.Seen.Announcements);
     }
 
@@ -140,7 +140,7 @@ public sealed class NotificationTests
     public async Task MissingMenuCategoriesProduceTypedEmptyCollections()
     {
         using var client = MockHttp.Create(_ => MockHttp.Response("<div id='graphic-menu'></div>"));
-        var result = await Notifications.GetInitialNotificationDataAsync(client);
+        var result = await Notifications.GetInitialNotificationDataAsync(client, TestContext.Current.CancellationToken);
         Assert.Empty(result.Data.Grades); Assert.Empty(result.Data.Messages); Assert.Empty(result.Seen.Schedule);
     }
 
@@ -148,7 +148,7 @@ public sealed class NotificationTests
     public async Task ZeroGradeCounterAvoidsFetchingGrades()
     {
         using var client = MockHttp.Create(_ => throw new InvalidOperationException("Unexpected network call"));
-        var result = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Oceny", "/przegladaj_oceny/uczen", 0));
+        var result = await Notifications.ParseBasicAmountAsync(client, new NotificationAmount("Oceny", "/przegladaj_oceny/uczen", 0), TestContext.Current.CancellationToken);
         Assert.Empty(result.Data.Grades);
     }
 

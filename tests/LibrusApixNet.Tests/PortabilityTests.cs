@@ -34,12 +34,12 @@ public sealed class PortabilityTests
                 _ => throw new InvalidOperationException("Unexpected endpoint in portability test.")
             }));
             using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-            var week = await Timetable.GetTimetableAsync(client, new DateOnly(2026, 10, 5));
+            var week = await Timetable.GetTimetableAsync(client, new DateOnly(2026, 10, 5), TestContext.Current.CancellationToken);
             Assert.Equal("Monday", week[0][0].Weekday);
             Assert.Equal("2026-10-05", week[0][0].Date);
-            await Schedule.GetScheduleAsync(client, 10, 2026);
-            await HomeworkService.GetHomeworkAsync(client, "2026-10-01", "2026-10-09");
-            await CompletedLessons.GetCompletedAsync(client, "2026-10-01", "2026-10-09", 2);
+            await Schedule.GetScheduleAsync(client, 10, 2026, cancellationToken: TestContext.Current.CancellationToken);
+            await HomeworkService.GetHomeworkAsync(client, "2026-10-01", "2026-10-09", TestContext.Current.CancellationToken);
+            await CompletedLessons.GetCompletedAsync(client, "2026-10-01", "2026-10-09", 2, TestContext.Current.CancellationToken);
 
             var bodies = handler.Requests.Select(request => request.Body).ToArray();
             Assert.Equal("tydzien=2026-10-05_2026-10-11", bodies[0]);

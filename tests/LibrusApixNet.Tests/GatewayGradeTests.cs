@@ -63,7 +63,7 @@ public sealed class GatewayGradeTests
             };
         var handler = new MockHttp(request => GatewayResponse(request));
         using var client = new Client(new Token("a:b"), options, handler);
-        var result = await Grades.GetGradesAsync(client);
+        var result = await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken);
         var first = Assert.Single(result.Descriptive[0]["Matematyka"]);
         Assert.Equal("5", first.Mark);
         Assert.Equal("2026-10-10", first.Date);
@@ -86,7 +86,7 @@ public sealed class GatewayGradeTests
     {
         var handler = new MockHttp(request => GatewayResponse(request, userInfo: "{}"));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        Assert.Single((await Grades.GetGradesAsync(client)).Descriptive[0]["Matematyka"]);
+        Assert.Single((await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken)).Descriptive[0]["Matematyka"]);
         Assert.Contains(handler.Requests, request => request.Method == HttpMethod.Post && request.Uri.AbsolutePath.EndsWith("/Student/user-1", StringComparison.Ordinal));
     }
 
@@ -98,7 +98,7 @@ public sealed class GatewayGradeTests
     {
         var handler = new MockHttp(request => GatewayResponse(request, items: items));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        var result = await Grades.GetGradesAsync(client);
+        var result = await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Empty(result.Descriptive[0]["Matematyka"]);
         Assert.Equal(5, handler.Requests.Count);
         Assert.DoesNotContain(handler.Requests, request => request.Uri.AbsolutePath.EndsWith("/Subjects", StringComparison.Ordinal) || request.Uri.AbsolutePath.EndsWith("/Users", StringComparison.Ordinal));
@@ -110,7 +110,7 @@ public sealed class GatewayGradeTests
         var html = Fixtures.NewDescriptive.Replace("Przedmiot", "Matematyka") + GatewayHtml;
         var handler = new MockHttp(request => GatewayResponse(request, html));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        var result = await Grades.GetGradesAsync(client);
+        var result = await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("6", Assert.Single(result.Descriptive[0]["Matematyka"]).Mark);
         Assert.Equal("OO", Assert.Single(result.Descriptive[1]["Matematyka"]).Mark);
     }
@@ -123,7 +123,7 @@ public sealed class GatewayGradeTests
         var html = GatewayHtml.Replace("data-subject_id=\"7\"", "data-subject_id=\"99\"");
         var handler = new MockHttp(request => GatewayResponse(request, html, items));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        Assert.Equal(expectedTitle, Assert.Single((await Grades.GetGradesAsync(client)).Descriptive[0][expectedTitle]).Title);
+        Assert.Equal(expectedTitle, Assert.Single((await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken)).Descriptive[0][expectedTitle]).Title);
     }
 
     [Theory]
@@ -136,7 +136,7 @@ public sealed class GatewayGradeTests
         var handler = new MockHttp(request => request.Uri.AbsolutePath.EndsWith("TokenInfo", StringComparison.Ordinal)
             ? MockHttp.Response(body, status) : GatewayResponse(request, html));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        var result = await Grades.GetGradesAsync(client);
+        var result = await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(5.5, result.Semesters[0]["Matematyka"][0].Value);
         Assert.Empty(result.Descriptive[0]["Matematyka"]);
     }
@@ -151,7 +151,7 @@ public sealed class GatewayGradeTests
         var handler = new MockHttp(request => request.Uri.AbsolutePath == path
             ? MockHttp.Response(body, status) : GatewayResponse(request, Fixtures.NumericGrades + GatewayHtml));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        var result = await Grades.GetGradesAsync(client);
+        var result = await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(5.5, result.Semesters[0]["Matematyka"][0].Value);
         Assert.Empty(result.Descriptive[0]["Matematyka"]);
     }
@@ -163,7 +163,7 @@ public sealed class GatewayGradeTests
             ? throw new HttpRequestException("Synthetic connection failure.")
             : GatewayResponse(request, Fixtures.NumericGrades + GatewayHtml));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        Assert.Equal(5.5, (await Grades.GetGradesAsync(client)).Semesters[0]["Matematyka"][0].Value);
+        Assert.Equal(5.5, (await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken)).Semesters[0]["Matematyka"][0].Value);
     }
 
     [Fact]
@@ -173,7 +173,7 @@ public sealed class GatewayGradeTests
             ? throw new TaskCanceledException("Synthetic HTTP timeout.")
             : GatewayResponse(request, Fixtures.NumericGrades + GatewayHtml));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        Assert.Equal(5.5, (await Grades.GetGradesAsync(client)).Semesters[0]["Matematyka"][0].Value);
+        Assert.Equal(5.5, (await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken)).Semesters[0]["Matematyka"][0].Value);
     }
 
     [Fact]
@@ -181,7 +181,7 @@ public sealed class GatewayGradeTests
     {
         var handler = new MockHttp(_ => MockHttp.Response(Fixtures.NumericGrades));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        Assert.Equal(5.5, (await Grades.GetGradesAsync(client)).Semesters[0]["Matematyka"][0].Value);
+        Assert.Equal(5.5, (await Grades.GetGradesAsync(client, cancellationToken: TestContext.Current.CancellationToken)).Semesters[0]["Matematyka"][0].Value);
         Assert.Single(handler.Requests);
     }
 
@@ -201,7 +201,7 @@ public sealed class GatewayGradeTests
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
         using var cancellation = new CancellationTokenSource();
         var operation = Grades.GetGradesAsync(client, cancellationToken: cancellation.Token);
-        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
         cancellation.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => operation);
     }
@@ -211,8 +211,8 @@ public sealed class GatewayGradeTests
     {
         var handler = new MockHttp(_ => MockHttp.Response("{}"));
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        using var jsonResponse = await client.PostJsonAsync(client.Options.InfoUrl, new { message = "Zażółć", amount = 2 });
-        using var formResponse = await client.PostAsync(client.Options.InfoUrl, new Dictionary<string, string> { ["message"] = "Cześć" });
+        using var jsonResponse = await client.PostJsonAsync(client.Options.InfoUrl, new { message = "Zażółć", amount = 2 }, TestContext.Current.CancellationToken);
+        using var formResponse = await client.PostAsync(client.Options.InfoUrl, new Dictionary<string, string> { ["message"] = "Cześć" }, TestContext.Current.CancellationToken);
         var requests = handler.Requests.ToArray();
         Assert.StartsWith("application/json", requests[0].ContentType);
         using var json = JsonDocument.Parse(requests[0].Body);

@@ -41,7 +41,7 @@ jobs:
       - name: Build
         run: dotnet build LibrusApixNet.slnx -c Release --no-restore
       - name: Test
-        run: dotnet test LibrusApixNet.slnx -c Release --no-build --no-restore
+        run: dotnet test --solution LibrusApixNet.slnx -c Release --no-build --no-restore
       - name: QuickStart help
         run: dotnet run --project examples/QuickStart/QuickStart.csproj -c Release --no-build -- --help
       - name: Test upstream comparison

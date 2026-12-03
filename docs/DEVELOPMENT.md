@@ -20,7 +20,7 @@ git clone https://github.com/wojciech-urbanowski/LibrusApixNet.git
 cd LibrusApixNet
 dotnet restore LibrusApixNet.slnx
 dotnet build LibrusApixNet.slnx -c Release --no-restore
-dotnet test LibrusApixNet.slnx -c Release --no-build --no-restore
+dotnet test --solution LibrusApixNet.slnx -c Release --no-build --no-restore
 dotnet run --project examples/QuickStart -c Release --no-build -- --help
 ```
 

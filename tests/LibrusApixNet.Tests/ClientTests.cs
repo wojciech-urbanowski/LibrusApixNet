@@ -28,7 +28,7 @@ public sealed class ClientTests
             return response;
         });
         using var client = new Client(options: MockHttp.Options, handler: handler);
-        var token = await client.GetTokenAsync("user", "p&ss+");
+        var token = await client.GetTokenAsync("user", "p&ss+", TestContext.Current.CancellationToken);
         Assert.Same(client.Token, token); Assert.Equal("abc:def", token.ApiKey);
         Assert.Equal(4, handler.Requests.Count);
         var request = handler.Requests.ElementAt(2);
@@ -36,7 +36,7 @@ public sealed class ClientTests
         Assert.Equal("?client_id=46", request.Uri.Query);
         Assert.Equal("action=login&login=user&pass=p%26ss%2B", request.Body);
         Assert.DoesNotContain("DZIENNIKSID", handler.Requests.Last().Cookie); // synergia cookies must not leak to api.test
-        using var response = await client.GetAsync(client.Options.InfoUrl);
+        using var response = await client.GetAsync(client.Options.InfoUrl, TestContext.Current.CancellationToken);
         Assert.Contains("DZIENNIKSID=abc", handler.Requests.Last().Cookie);
         Assert.Contains("SDZIENNIKSID=def", handler.Requests.Last().Cookie);
     }
@@ -49,7 +49,7 @@ public sealed class ClientTests
     {
         var handler = new MockHttp(_ => MockHttp.Response(body, HttpStatusCode.ServiceUnavailable));
         using var client = new Client(options: MockHttp.Options, handler: handler);
-        var error = await Assert.ThrowsAsync<MaintenanceException>(() => client.GetTokenAsync("user", "pass"));
+        var error = await Assert.ThrowsAsync<MaintenanceException>(() => client.GetTokenAsync("user", "pass", TestContext.Current.CancellationToken));
         Assert.Equal(expected, error.Message); Assert.Single(handler.Requests);
     }
 
@@ -70,7 +70,7 @@ public sealed class ClientTests
             return response;
         });
         using var client = new Client(options: MockHttp.Options, handler: handler);
-        var token = await client.GetTokenAsync("user", "pass");
+        var token = await client.GetTokenAsync("user", "pass", TestContext.Current.CancellationToken);
         Assert.Equal("abc:def", token.ApiKey); Assert.Equal(4, handler.Requests.Count);
     }
 
@@ -94,9 +94,9 @@ public sealed class ClientTests
             return response;
         });
         using var client = new Client(options: MockHttp.Options, handler: handler);
-        var token = await client.GetTokenAsync("user", "pass");
+        var token = await client.GetTokenAsync("user", "pass", TestContext.Current.CancellationToken);
         Assert.Equal("abc:def", token.ApiKey);
-        using var response = await client.GetAsync(client.Options.InfoUrl);
+        using var response = await client.GetAsync(client.Options.InfoUrl, TestContext.Current.CancellationToken);
         Assert.Contains("DZIENNIKSID=abc", handler.Requests.Last().Cookie);
         Assert.DoesNotContain("from-api", handler.Requests.Last().Cookie);
     }
@@ -109,7 +109,7 @@ public sealed class ClientTests
     {
         var handler = new MockHttp(_ => MockHttp.Response("{}", status));
         using var client = new Client(options: MockHttp.Options, handler: handler);
-        await Assert.ThrowsAsync<HttpRequestException>(() => client.GetTokenAsync("user", "pass"));
+        await Assert.ThrowsAsync<HttpRequestException>(() => client.GetTokenAsync("user", "pass", TestContext.Current.CancellationToken));
         Assert.Single(handler.Requests);
     }
 
@@ -118,7 +118,7 @@ public sealed class ClientTests
     {
         using var client = new Client(options: MockHttp.Options, handler: new MockHttp(request => MockHttp.Response(
             request.Method == HttpMethod.Post ? "{\"status\":\"error\",\"errors\":[{\"message\":\"Niepoprawne hasło\"}]}" : "{}")));
-        var error = await Assert.ThrowsAsync<AuthorizationException>(() => client.GetTokenAsync("user", "pass"));
+        var error = await Assert.ThrowsAsync<AuthorizationException>(() => client.GetTokenAsync("user", "pass", TestContext.Current.CancellationToken));
         Assert.Equal("Niepoprawne hasło", error.Message);
     }
 
@@ -126,7 +126,7 @@ public sealed class ClientTests
     public async Task LoginRejectsMissingAuthorizationCookies()
     {
         using var client = new Client(options: MockHttp.Options, handler: new MockHttp(_ => MockHttp.Response("{\"status\":\"ok\"}")));
-        await Assert.ThrowsAsync<AuthorizationException>(() => client.GetTokenAsync("user", "pass"));
+        await Assert.ThrowsAsync<AuthorizationException>(() => client.GetTokenAsync("user", "pass", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -139,11 +139,11 @@ public sealed class ClientTests
             return response;
         });
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        Assert.Equal("fresh", await client.RefreshOAuthAsync()); Assert.Equal("fresh", client.Token.OAuth);
-        using var response = await client.GetAsync(client.Options.GatewayApiAttendanceUrl);
+        Assert.Equal("fresh", await client.RefreshOAuthAsync(TestContext.Current.CancellationToken)); Assert.Equal("fresh", client.Token.OAuth);
+        using var response = await client.GetAsync(client.Options.GatewayApiAttendanceUrl, TestContext.Current.CancellationToken);
         Assert.Contains("oauth_token=fresh", handler.Requests.Last().Cookie);
         client.Token = new Token("new:token");
-        using var next = await client.GetAsync(client.Options.InfoUrl);
+        using var next = await client.GetAsync(client.Options.InfoUrl, TestContext.Current.CancellationToken);
         Assert.Contains("DZIENNIKSID=new", handler.Requests.Last().Cookie);
         Assert.Contains("SDZIENNIKSID=token", handler.Requests.Last().Cookie);
         Assert.DoesNotContain("oauth_token", handler.Requests.Last().Cookie);
@@ -153,7 +153,7 @@ public sealed class ClientTests
     public async Task RefreshOAuthRequiresCookieEvenOnHttp200()
     {
         using var client = MockHttp.Create(_ => MockHttp.Response("{}"));
-        await Assert.ThrowsAsync<AuthorizationException>(() => client.RefreshOAuthAsync());
+        await Assert.ThrowsAsync<AuthorizationException>(() => client.RefreshOAuthAsync(TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -161,7 +161,7 @@ public sealed class ClientTests
     {
         using var client = MockHttp.Create(_ => MockHttp.Response("{}"));
         client.Token.OAuth = "stale";
-        await Assert.ThrowsAsync<AuthorizationException>(() => client.RefreshOAuthAsync());
+        await Assert.ThrowsAsync<AuthorizationException>(() => client.RefreshOAuthAsync(TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -170,7 +170,7 @@ public sealed class ClientTests
         var handler = new MockHttp(_ => MockHttp.Response(""));
         using var client = new Client(new Token("new:token"), MockHttp.Options, handler);
         client.Cookies.Add(new Cookie("DZIENNIKSID", "old", "/", ".school.test"));
-        using var response = await client.GetAsync(client.Options.InfoUrl);
+        using var response = await client.GetAsync(client.Options.InfoUrl, TestContext.Current.CancellationToken);
         Assert.Equal("new", client.Cookies.GetCookies(new Uri(client.Options.BaseUrl))["DZIENNIKSID"]?.Value);
         Assert.DoesNotContain("DZIENNIKSID=old", Assert.Single(handler.Requests).Cookie);
     }
@@ -183,7 +183,7 @@ public sealed class ClientTests
         first.Cookies.Add(new Uri(first.Options.BaseUrl), new Cookie("custom", "one", "/"));
         Assert.Null(second.Cookies.GetCookies(new Uri(second.Options.BaseUrl))["custom"]);
         first.Token.OAuth = "one"; Assert.Equal("", second.Token.OAuth);
-        using var response = await first.GetAsync(first.Options.InfoUrl);
+        using var response = await first.GetAsync(first.Options.InfoUrl, TestContext.Current.CancellationToken);
         Assert.Null(second.Cookies.GetCookies(new Uri(second.Options.BaseUrl))["DZIENNIKSID"]);
     }
 
@@ -198,7 +198,7 @@ public sealed class ClientTests
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
         using var cancellation = new CancellationTokenSource();
         var task = client.GetAsync(client.Options.InfoUrl, cancellation.Token);
-        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5)); cancellation.Cancel();
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken); cancellation.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => task);
     }
 }

@@ -24,10 +24,10 @@ public sealed class AttendanceTests
             return response;
         });
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        var attendance = await Attendances.GetGatewayAttendanceAsync(client);
+        var attendance = await Attendances.GetGatewayAttendanceAsync(client, TestContext.Current.CancellationToken);
         Assert.Equal("ob", attendance[0].Type.Short); Assert.Equal("Obecność", attendance[0].Type.Name);
         Assert.Equal(3, attendance[2].LessonNumber);
-        var frequency = await Attendances.GetAttendanceFrequencyAsync(client);
+        var frequency = await Attendances.GetAttendanceFrequencyAsync(client, TestContext.Current.CancellationToken);
         Assert.Equal(2d / 3, frequency.FirstSemester); Assert.Equal(1d / 3, frequency.SecondSemester); Assert.Equal(0.5, frequency.Overall);
         Assert.Single(handler.Requests, r => r.Uri.AbsolutePath == "/refreshToken");
         Assert.All(handler.Requests.Where(r => r.Uri.AbsolutePath != "/refreshToken"), r => Assert.Contains("oauth_token=fresh", r.Cookie));
@@ -46,7 +46,7 @@ public sealed class AttendanceTests
             ["Math"] = new() { ["ob"] = 2, ["sp"] = 1, ["nb"] = 1, ["u"] = 1, ["zw"] = 1, ["wy"] = 9 },
             ["History"] = new() { ["ob"] = 1, ["nb"] = 2 }, ["Empty"] = []
         };
-        var frequency = await Attendances.GetSubjectFrequencyAsync(client, counts);
+        var frequency = await Attendances.GetSubjectFrequencyAsync(client, counts, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(50, frequency["Math"]); Assert.Equal(33.33, frequency["History"]); Assert.Equal(100, frequency["Empty"]);
     }
 
@@ -73,7 +73,7 @@ public sealed class AttendanceTests
             return response;
         });
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        var counts = await Attendances.GetSubjectAttendanceAsync(client, new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 9));
+        var counts = await Attendances.GetSubjectAttendanceAsync(client, new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 9), TestContext.Current.CancellationToken);
         Assert.Equal(1, counts["Matematyka"]["ob"]); Assert.Equal(1, counts["Matematyka"]["sp"]); Assert.Equal(1, counts["Matematyka"]["nb"]);
         Assert.Single(handler.Requests, r => r.Uri.AbsolutePath.EndsWith("Lessons/10"));
         Assert.Single(handler.Requests, r => r.Uri.AbsolutePath.Contains("Subjects/"));
@@ -99,7 +99,7 @@ public sealed class AttendanceTests
             return response;
         });
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        Assert.Equal(100, (await Attendances.GetSubjectFrequencyAsync(client))["Math"]);
+        Assert.Equal(100, (await Attendances.GetSubjectFrequencyAsync(client, cancellationToken: TestContext.Current.CancellationToken))["Math"]);
         Assert.Equal(2, attempts);
     }
 
@@ -115,7 +115,7 @@ public sealed class AttendanceTests
             return response;
         });
         using var client = new Client(new Token("a:b"), MockHttp.Options, handler);
-        await Assert.ThrowsAsync<HttpRequestException>(() => Attendances.GetSubjectAttendanceAsync(client));
+        await Assert.ThrowsAsync<HttpRequestException>(() => Attendances.GetSubjectAttendanceAsync(client, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Single(handler.Requests, r => r.Uri.AbsolutePath.Contains("Lessons/"));
     }
 }
