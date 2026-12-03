@@ -6,11 +6,12 @@ Ten przewodnik opisuje pracę ze źródłami biblioteki. Instalację gotowej pac
 
 ## Wymagania
 
-- SDK .NET 10, co najmniej 10.0.100; wybór wersji opisuje [global.json](../global.json).
+- SDK .NET 11, co najmniej 11.0.100; wybór wersji opisuje [global.json](../global.json).
+- Runtime .NET 10 do uruchamiania testów dla `net10.0` (instaluje go SDK .NET 10).
 - PowerShell 7 (`pwsh`) do skryptów utrzymania i weryfikacji.
 - Git do klonowania repozytorium, testu porównania i opcji `-ShowDiff`.
 
-Pliki są zapisywane jako UTF-8 z zakończeniami linii LF. Projekt korzysta z `net10.0` na Windows, Linux i macOS.
+Pliki są zapisywane jako UTF-8 z zakończeniami linii LF. Biblioteka i testy korzystają z `net10.0` oraz `net11.0`, a przykład QuickStart z `net11.0`; wszystkie działają na Windows, Linux i macOS.
 
 ## Budowanie i testy
 
@@ -52,7 +53,7 @@ dotnet nuget add source (Resolve-Path ./artifacts/packages).Path --name LibrusAp
 dotnet nuget add source "/absolute/path/to/artifacts/packages" --name LibrusApixNet-local
 ```
 
-Następnie w katalogu aplikacji wykonaj `dotnet add package LibrusApixNet --version 1.6.0`. NuGet.org pozostaje źródłem zależności AngleSharp. Alternatywnie można użyć odwołania projektowego do `src/LibrusApixNet/LibrusApixNet.csproj`.
+Następnie w katalogu aplikacji wykonaj `dotnet add package LibrusApixNet --version 1.6.1`. NuGet.org pozostaje źródłem zależności AngleSharp. Alternatywnie można użyć odwołania projektowego do `src/LibrusApixNet/LibrusApixNet.csproj`.
 
 ## Porównanie z upstreamem
 

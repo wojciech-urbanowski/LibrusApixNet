@@ -66,7 +66,7 @@ Zwrócony stan zawiera identyfikatory już widzianych danych. Stan wejściowy ni
 
 ## Przykład konsolowy
 
-Przykład jest dostępny w [examples/QuickStart](../examples/QuickStart). Polecenia uruchamiane są z katalogu głównego sklonowanego repozytorium i wymagają SDK .NET 10. Pomoc nie wymaga konta:
+Przykład jest dostępny w [examples/QuickStart](../examples/QuickStart). Polecenia uruchamiane są z katalogu głównego sklonowanego repozytorium i wymagają SDK .NET 11. Pomoc nie wymaga konta:
 
 ```sh
 dotnet run --project examples/QuickStart -- --help

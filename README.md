@@ -2,7 +2,7 @@
 
 [Polski](README.md) | [English](README.en.md) | [NuGet](https://www.nuget.org/packages/LibrusApixNet)
 
-Biblioteka C# dla .NET 10 umożliwiająca korzystanie z danych Librus Synergia. Jest portem [librus-apix](https://github.com/RustySnek/librus-apix) i działa na Windows, Linux oraz macOS.
+Biblioteka C# dla .NET 10 i .NET 11 umożliwiająca korzystanie z danych Librus Synergia. Jest portem [librus-apix](https://github.com/RustySnek/librus-apix) i działa na Windows, Linux oraz macOS.
 
 Autorem oryginalnej biblioteki **librus-apix** jest **Pascal Jodłowski**; projekt rozwijają również jego współautorzy. Port zachowuje licencję **GNU GPL v3** (`GPL-3.0-only`) z [pliku LICENSE oryginału](https://github.com/RustySnek/librus-apix/blob/c54f05f3b483627328852825fff3e46fab27e87d/LICENSE). Autorstwo i pochodzenie kodu opisuje [NOTICE.md](NOTICE.md).
 
@@ -16,13 +16,13 @@ Autorem oryginalnej biblioteki **librus-apix** jest **Pascal Jodłowski**; proje
 
 ## Instalacja
 
-Dodaj [paczkę NuGet](https://www.nuget.org/packages/LibrusApixNet/1.6.0) do projektu aplikacji:
+Dodaj [paczkę NuGet](https://www.nuget.org/packages/LibrusApixNet/1.6.1) do projektu aplikacji:
 
 ```sh
-dotnet add package LibrusApixNet --version 1.6.0
+dotnet add package LibrusApixNet --version 1.6.1
 ```
 
-Biblioteka wymaga **.NET 10**. Aktualne wydanie `1.6.0` jest pierwszą stabilną wersją portu `librus-apix` 1.6.0. Budowanie, testy i instalacja paczki są sprawdzane na wszystkich trzech systemach w [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
+Biblioteka wymaga **.NET 10** lub nowszego. Paczka zawiera kompilacje dla `net10.0` i `net11.0`, a NuGet sam wybiera tę, która pasuje do aplikacji. Aktualne wydanie `1.6.1` jest portem `librus-apix` 1.6.0 i względem `1.6.0` dodaje kompilację `net11.0`. Budowanie, testy i instalacja paczki są sprawdzane na wszystkich trzech systemach w [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
 
 ## Szybki start
 

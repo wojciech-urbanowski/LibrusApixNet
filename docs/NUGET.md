@@ -2,7 +2,7 @@
 
 [Polski](https://github.com/wojciech-urbanowski/LibrusApixNet/blob/main/README.md) | [English](https://github.com/wojciech-urbanowski/LibrusApixNet/blob/main/README.en.md) | [NuGet](https://www.nuget.org/packages/LibrusApixNet)
 
-A C# library for .NET 10 that provides access to Librus Synergia data. It is a port of [librus-apix](https://github.com/RustySnek/librus-apix) and supports Windows, Linux and macOS.
+A C# library for .NET 10 and .NET 11 that provides access to Librus Synergia data. It is a port of [librus-apix](https://github.com/RustySnek/librus-apix) and supports Windows, Linux and macOS.
 
 The original **librus-apix** library was authored by **Pascal Jodłowski** and is developed with its contributors. This port retains **GNU GPL v3** (`GPL-3.0-only`) from the [upstream LICENSE](https://github.com/RustySnek/librus-apix/blob/c54f05f3b483627328852825fff3e46fab27e87d/LICENSE). See [NOTICE.md](https://github.com/wojciech-urbanowski/LibrusApixNet/blob/main/NOTICE.md) for attribution and provenance.
 
@@ -16,13 +16,13 @@ The original **librus-apix** library was authored by **Pascal Jodłowski** and i
 
 ## Installation
 
-Add the [NuGet package](https://www.nuget.org/packages/LibrusApixNet/1.6.0) to your application:
+Add the [NuGet package](https://www.nuget.org/packages/LibrusApixNet/1.6.1) to your application:
 
 ```sh
-dotnet add package LibrusApixNet --version 1.6.0
+dotnet add package LibrusApixNet --version 1.6.1
 ```
 
-The library requires **.NET 10**. The current release, `1.6.0`, is the first stable release of the `librus-apix` 1.6.0 port. Builds, tests and package installation are checked on all three operating systems in [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
+The library requires **.NET 10** or later. The package contains builds for `net10.0` and `net11.0`, and NuGet picks the one that matches your application. The current release, `1.6.1`, ports `librus-apix` 1.6.0 and adds the `net11.0` build to `1.6.0`. Builds, tests and package installation are checked on all three operating systems in [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
 
 ## Quick start
 

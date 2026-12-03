@@ -66,7 +66,7 @@ The returned state contains IDs already seen; the input state is not modified. D
 
 ## Console example
 
-The example is available in [examples/QuickStart](../examples/QuickStart). Run these commands from the root of a cloned repository with the .NET 10 SDK installed. Help does not require an account:
+The example is available in [examples/QuickStart](../examples/QuickStart). Run these commands from the root of a cloned repository with the .NET 11 SDK installed. Help does not require an account:
 
 ```sh
 dotnet run --project examples/QuickStart -- --help

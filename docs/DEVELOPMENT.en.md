@@ -6,11 +6,12 @@ This guide covers working with the library's source code. See the [README](../RE
 
 ## Requirements
 
-- .NET 10 SDK, at least 10.0.100; [global.json](../global.json) defines SDK selection.
+- .NET 11 SDK, at least 11.0.100; [global.json](../global.json) defines SDK selection.
+- .NET 10 runtime to run the `net10.0` tests (included with the .NET 10 SDK).
 - PowerShell 7 (`pwsh`) for maintenance and verification scripts.
 - Git to clone the repository, run the comparison test and use `-ShowDiff`.
 
-Files use UTF-8 and LF line endings. The project targets `net10.0` on Windows, Linux and macOS.
+Files use UTF-8 and LF line endings. The library and tests target `net10.0` and `net11.0`, and the QuickStart example targets `net11.0`, on Windows, Linux and macOS.
 
 ## Build and tests
 
@@ -52,7 +53,7 @@ dotnet nuget add source (Resolve-Path ./artifacts/packages).Path --name LibrusAp
 dotnet nuget add source "/absolute/path/to/artifacts/packages" --name LibrusApixNet-local
 ```
 
-Then run `dotnet add package LibrusApixNet --version 1.6.0` in your application's directory. Keep NuGet.org enabled for the AngleSharp dependency. Alternatively, use a project reference to `src/LibrusApixNet/LibrusApixNet.csproj`.
+Then run `dotnet add package LibrusApixNet --version 1.6.1` in your application's directory. Keep NuGet.org enabled for the AngleSharp dependency. Alternatively, use a project reference to `src/LibrusApixNet/LibrusApixNet.csproj`.
 
 ## Upstream comparison
 
