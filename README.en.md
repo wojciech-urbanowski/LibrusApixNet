@@ -63,4 +63,4 @@ Build and test instructions are in the [development guide](docs/DEVELOPMENT.en.m
 
 LibrusApixNet is distributed under **GPL-3.0-only**, without warranty. The original `librus-apix` library was created by Pascal Jodłowski and its contributors; the C# port is maintained by LibrusApixNet contributors. This release is based on `librus-apix` 1.6.0.
 
-See [LICENSE](LICENSE) for the full terms. [NOTICE.md](NOTICE.md) records the upstream commit, port modification date, attribution and the conflicting license label in upstream metadata. The [AngleSharp](https://www.nuget.org/packages/AngleSharp/1.8.4) dependency is licensed under MIT.
+See [LICENSE](LICENSE) for the full terms. [NOTICE.md](NOTICE.md) records the upstream commit, port modification date, attribution and the conflicting license label in upstream metadata. The [AngleSharp](https://www.nuget.org/packages/AngleSharp/1.11.0) dependency is licensed under MIT.

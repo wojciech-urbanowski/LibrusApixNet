@@ -63,4 +63,4 @@ Instrukcje budowania i testowania są w [przewodniku dla współtwórców](docs/
 
 LibrusApixNet jest udostępniany na licencji **GPL-3.0-only**, bez gwarancji. Oryginalną bibliotekę `librus-apix` stworzył Pascal Jodłowski wraz ze współautorami; port C# rozwijają współtwórcy LibrusApixNet. Bazą tego wydania jest `librus-apix` 1.6.0.
 
-Pełny tekst licencji znajduje się w [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) zawiera bazowy commit, datę zmian portu, informacje o autorstwie i rozbieżności licencyjnej w metadanych oryginału. Zależność [AngleSharp](https://www.nuget.org/packages/AngleSharp/1.8.4) jest objęta licencją MIT.
+Pełny tekst licencji znajduje się w [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) zawiera bazowy commit, datę zmian portu, informacje o autorstwie i rozbieżności licencyjnej w metadanych oryginału. Zależność [AngleSharp](https://www.nuget.org/packages/AngleSharp/1.11.0) jest objęta licencją MIT.

@@ -45,7 +45,7 @@ try {
         Assert-Condition ($null -ne $archive.GetEntry("lib/$framework/LibrusApixNet.dll")) "$framework library is missing."
         Assert-Condition ($null -eq $archive.GetEntry("lib/$framework/AngleSharp.dll")) 'AngleSharp must remain a NuGet dependency.'
         $dependencies = @($metadata.dependencies.group | Where-Object { $_.targetFramework -eq $framework } | ForEach-Object { $_.dependency })
-        Assert-Condition (@($dependencies | Where-Object { $_.id -eq 'AngleSharp' -and $_.version -eq '1.8.4' }).Count -eq 1) "AngleSharp dependency for $framework is missing or changed."
+        Assert-Condition (@($dependencies | Where-Object { $_.id -eq 'AngleSharp' -and $_.version -eq '1.11.0' }).Count -eq 1) "AngleSharp dependency for $framework is missing or changed."
     }
     Assert-Condition ((Read-Entry $archive 'LICENSE').Contains('GNU GENERAL PUBLIC LICENSE')) 'Full GPL license is missing.'
     $baseline = Get-Content (Join-Path $PSScriptRoot '../docs/upstream-map.json') -Raw | ConvertFrom-Json
