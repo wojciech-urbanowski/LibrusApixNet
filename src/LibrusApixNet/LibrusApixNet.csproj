@@ -10,7 +10,7 @@
     <Authors>LibrusApixNet contributors</Authors>
     <Description>Unofficial cross-platform .NET 10 and .NET 11 port of RustySnek/librus-apix for Librus Synergia. Provides authentication, grades, attendance, timetables, messages and notifications.</Description>
     <PackageTags>librus;synergia;librus-apix;api;scraper;cross-platform</PackageTags>
-    <PackageReleaseNotes>Adds a net11.0 build alongside net10.0, so applications targeting .NET 11 use a library compiled for .NET 11. No API or behavior changes from 1.6.0; still based on librus-apix 1.6.0. Tests now run on both .NET 10 and .NET 11, and the repository builds with the .NET 11 SDK.</PackageReleaseNotes>
+    <PackageReleaseNotes>Updates the AngleSharp dependency from 1.8.4 to 1.11.0. No API changes from 1.6.1; still based on librus-apix 1.6.0 and built for net10.0 and net11.0. Tests now run on xunit.v3 with Microsoft Testing Platform.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/wojciech-urbanowski/LibrusApixNet</PackageProjectUrl>
     <RepositoryUrl>https://github.com/wojciech-urbanowski/LibrusApixNet.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

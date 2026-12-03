@@ -16,13 +16,13 @@ The original **librus-apix** library was authored by **Pascal Jodłowski** and i
 
 ## Installation
 
-Add the [NuGet package](https://www.nuget.org/packages/LibrusApixNet/1.6.1) to your application:
+Add the [NuGet package](https://www.nuget.org/packages/LibrusApixNet/1.6.2) to your application:
 
 ```sh
-dotnet add package LibrusApixNet --version 1.6.1
+dotnet add package LibrusApixNet --version 1.6.2
 ```
 
-The library requires **.NET 10** or later. The package contains builds for `net10.0` and `net11.0`, and NuGet picks the one that matches your application. The current release, `1.6.1`, ports `librus-apix` 1.6.0 and adds the `net11.0` build to `1.6.0`. Builds, tests and package installation are checked on all three operating systems in [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
+The library requires **.NET 10** or later. The package contains builds for `net10.0` and `net11.0`, and NuGet picks the one that matches your application. The current release, `1.6.2`, ports `librus-apix` 1.6.0 and updates the AngleSharp dependency to 1.11.0. Builds, tests and package installation are checked on all three operating systems in [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
 
 ## Quick start
 
