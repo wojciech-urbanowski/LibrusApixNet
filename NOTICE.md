@@ -29,6 +29,6 @@ LibrusApixNet is an independent, unofficial project. It is not affiliated with o
 
 ## AngleSharp
 
-The library depends on [AngleSharp 1.11.0](https://www.nuget.org/packages/AngleSharp/1.11.0), copyright 2013–2026 AngleSharp, licensed under the [MIT License](https://github.com/AngleSharp/AngleSharp/blob/44d1ef643046a92de33e50a6babaf8b6e0847dbc/LICENSE).
+The library depends on [AngleSharp 1.11.1](https://www.nuget.org/packages/AngleSharp/1.11.1), copyright 2013–2026 AngleSharp, licensed under the [MIT License](https://github.com/AngleSharp/AngleSharp/blob/268dc077bf8a2aa435c2373a40b452c446e24109/LICENSE).
 
 AngleSharp remains a separate NuGet dependency; its assembly is not embedded in the LibrusApixNet package. Its own license remains MIT.
