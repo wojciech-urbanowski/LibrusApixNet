@@ -2,7 +2,7 @@
 
 [Polski](PORTING.md) | [English](PORTING.en.md) | [README](../README.md)
 
-Źródło: [RustySnek/librus-apix](https://github.com/RustySnek/librus-apix), autor oryginału: Pascal Jodłowski i współautorzy. Stan bazowy: wydanie **1.6.0**, commit **c54f05f3b483627328852825fff3e46fab27e87d**, 2026-10-10, `fix: replace [attr!=] selectors with :not() for soupsieve 3.0 compat`. Drzewo źródłowe było czyste. Port obejmuje wszystkie 15 modułów Pythona. Port C# i przygotowanie do publikacji: 2026-10-11, współtwórcy LibrusApixNet.
+Źródło: [RustySnek/librus-apix](https://github.com/RustySnek/librus-apix), autor oryginału: Pascal Jodłowski i współautorzy. Stan bazowy: wydanie **1.6.0**, commit **c0b2242e9d76c16cf579f0d89ba5356a021ed1fd**, 2026-10-10, `fix: replace [attr!=] selectors with :not() for soupsieve 3.0 compat`. Drzewo źródłowe było czyste. Tag `v1.6.0` w upstreamie wskazuje `c54f05f3b483627328852825fff3e46fab27e87d`, wcześniejszy commit o identycznym drzewie źródłowym, którego nie ma już na gałęzi `main` upstreamu. Port obejmuje wszystkie 15 modułów Pythona. Port C# i przygotowanie do publikacji: 2026-10-11, współtwórcy LibrusApixNet.
 
 Licencja portu: `GPL-3.0-only`, zgodnie z plikiem licencji bazowego commita. Pełny tekst znajduje się w [LICENSE](../LICENSE), a autorstwo i rozbieżność ze starszym wpisem MIT w metadanych upstreamu opisuje [NOTICE.md](../NOTICE.md). Metadane dystrybucji i generowana dokumentacja Pythona nie są kopiowane do portu.
 

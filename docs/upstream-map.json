@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/RustySnek/librus-apix.git",
-  "commit": "c54f05f3b483627328852825fff3e46fab27e87d",
+  "commit": "c0b2242e9d76c16cf579f0d89ba5356a021ed1fd",
   "commitDate": "2026-10-10",
   "commitSubject": "fix: replace [attr!=] selectors with :not() for soupsieve 3.0 compat",
   "sourceWorkingTreeClean": true,

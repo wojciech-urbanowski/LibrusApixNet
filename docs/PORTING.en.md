@@ -2,7 +2,7 @@
 
 [Polski](PORTING.md) | [English](PORTING.en.md) | [README](../README.en.md)
 
-Upstream: [RustySnek/librus-apix](https://github.com/RustySnek/librus-apix), originally authored by Pascal Jodłowski and its contributors. Baseline: release **1.6.0**, commit **c54f05f3b483627328852825fff3e46fab27e87d**, 2026-10-10, `fix: replace [attr!=] selectors with :not() for soupsieve 3.0 compat`. The source working tree was clean. The port covers all 15 Python modules. C# port and publication preparation: 2026-10-11, LibrusApixNet contributors.
+Upstream: [RustySnek/librus-apix](https://github.com/RustySnek/librus-apix), originally authored by Pascal Jodłowski and its contributors. Baseline: release **1.6.0**, commit **c0b2242e9d76c16cf579f0d89ba5356a021ed1fd**, 2026-10-10, `fix: replace [attr!=] selectors with :not() for soupsieve 3.0 compat`. The source working tree was clean. The upstream `v1.6.0` tag points to `c54f05f3b483627328852825fff3e46fab27e87d`, an earlier commit with an identical source tree that is no longer on upstream `main`. The port covers all 15 Python modules. C# port and publication preparation: 2026-10-11, LibrusApixNet contributors.
 
 The port uses `GPL-3.0-only`, following the license file at the baseline commit. See [LICENSE](../LICENSE) for the full text and [NOTICE.md](../NOTICE.md) for attribution and the discrepancy with the older MIT entry in upstream package metadata. Python distribution metadata and generated documentation are not copied into the port.
 

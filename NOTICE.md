@@ -8,18 +8,18 @@ LibrusApixNet is a C#/.NET port of [librus-apix](https://github.com/RustySnek/li
 
 ## librus-apix (original library)
 
-- Original author: **Pascal Jodłowski**, as recorded in the upstream [author metadata](https://github.com/RustySnek/librus-apix/blob/c54f05f3b483627328852825fff3e46fab27e87d/setup.cfg).
+- Original author: **Pascal Jodłowski**, as recorded in the upstream [author metadata](https://github.com/RustySnek/librus-apix/blob/c0b2242e9d76c16cf579f0d89ba5356a021ed1fd/setup.cfg).
 - Upstream repository: [RustySnek/librus-apix](https://github.com/RustySnek/librus-apix), developed with the librus-apix contributors.
 - C# port and additions: **LibrusApixNet contributors**. This is a modified port, independently maintained from the original Python library.
 
 - Upstream release: **1.6.0**.
-- Upstream baseline: `c54f05f3b483627328852825fff3e46fab27e87d`.
+- Upstream baseline: `c0b2242e9d76c16cf579f0d89ba5356a021ed1fd`. The upstream `v1.6.0` tag points to `c54f05f3b483627328852825fff3e46fab27e87d`, an earlier commit with an identical source tree that is no longer on the upstream `main` branch.
 - Baseline date: 2026-10-10.
 - Baseline subject: `fix: replace [attr!=] selectors with :not() for soupsieve 3.0 compat`.
 - C# port and publication preparation date: 2026-10-11.
 - Port license: **GNU General Public License, version 3 only** (`GPL-3.0-only`).
 
-The full license is included in `LICENSE`. This port follows the [GPLv3 LICENSE at the pinned upstream revision](https://github.com/RustySnek/librus-apix/blob/c54f05f3b483627328852825fff3e46fab27e87d/LICENSE). The upstream [setup.cfg at the same revision](https://github.com/RustySnek/librus-apix/blob/c54f05f3b483627328852825fff3e46fab27e87d/setup.cfg) contains an inconsistent MIT license label and classifier. That discrepancy is recorded here; MIT is not the license of this port.
+The full license is included in `LICENSE`. This port follows the [GPLv3 LICENSE at the pinned upstream revision](https://github.com/RustySnek/librus-apix/blob/c0b2242e9d76c16cf579f0d89ba5356a021ed1fd/LICENSE). The upstream [setup.cfg at the same revision](https://github.com/RustySnek/librus-apix/blob/c0b2242e9d76c16cf579f0d89ba5356a021ed1fd/setup.cfg) contains an inconsistent MIT license label and classifier. That discrepancy is recorded here; MIT is not the license of this port.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
