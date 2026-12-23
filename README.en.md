@@ -16,13 +16,13 @@ The original **librus-apix** library was authored by **Pascal Jodłowski** and i
 
 ## Installation
 
-Add the [NuGet package](https://www.nuget.org/packages/LibrusApixNet/1.6.3) to your application:
+Add the [NuGet package](https://www.nuget.org/packages/LibrusApixNet/1.6.4) to your application:
 
 ```sh
-dotnet add package LibrusApixNet --version 1.6.3
+dotnet add package LibrusApixNet --version 1.6.4
 ```
 
-The library requires **.NET 10** or later. The package contains builds for `net10.0` and `net11.0`, and NuGet picks the one that matches your application. The current release, `1.6.3`, ports `librus-apix` 1.6.0 and updates the AngleSharp dependency to 1.11.1. Builds, tests and package installation are checked on all three operating systems in [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
+The library requires **.NET 10** or later. The package contains builds for `net10.0` and `net11.0`, and NuGet picks the one that matches your application. The current release, `1.6.4`, ports `librus-apix` 1.6.0 and updates the AngleSharp dependency to 1.11.3. Builds, tests and package installation are checked on all three operating systems in [GitHub Actions](https://github.com/wojciech-urbanowski/LibrusApixNet/actions/workflows/ci.yml).
 
 ## Quick start
 
@@ -63,4 +63,4 @@ Build and test instructions are in the [development guide](docs/DEVELOPMENT.en.m
 
 LibrusApixNet is distributed under **GPL-3.0-only**, without warranty. The original `librus-apix` library was created by Pascal Jodłowski and its contributors; the C# port is maintained by LibrusApixNet contributors. This release is based on `librus-apix` 1.6.0.
 
-See [LICENSE](LICENSE) for the full terms. [NOTICE.md](NOTICE.md) records the upstream commit, port modification date, attribution and the conflicting license label in upstream metadata. The [AngleSharp](https://www.nuget.org/packages/AngleSharp/1.11.1) dependency is licensed under MIT.
+See [LICENSE](LICENSE) for the full terms. [NOTICE.md](NOTICE.md) records the upstream commit, port modification date, attribution and the conflicting license label in upstream metadata. The [AngleSharp](https://www.nuget.org/packages/AngleSharp/1.11.3) dependency is licensed under MIT.
